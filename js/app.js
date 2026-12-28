@@ -19,6 +19,12 @@ startButton.addEventListener("click",() => {
     return;
   }
 
+  state = "playing";
+  points = 0;
+  currentRound = 1
+  currentNumber = Math.floor(Math.random() * 100) +1;
+  
+
 
 
 
