@@ -1,4 +1,3 @@
-//Hämta HTML
 const nameInput=document.getElementById("nameInput");
 const startButton=document.getElementById("startButton");
 const restartButton=document.getElementById("restartButton");
@@ -9,9 +8,9 @@ const message=document.getElementById("message");
 const higherButton=document.getElementById("higherButton");
 const lowerButton=document.getElementById("lowerButton");
 
-//Variabler
 let state = "ready";
 let points = 0;
 let currentRound = 0;
 let currentNumber = 0;
+
 
