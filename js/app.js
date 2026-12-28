@@ -8,3 +8,10 @@ const randomNumber=document.getElementById("randomNumber");
 const message=document.getElementById("message");
 const higherButton=document.getElementById("higherButton");
 const lowerButton=document.getElementById("lowerButton");
+
+//Variabler
+let state = "ready";
+let points = 0;
+let currentRound = 0;
+let currentNumber = 0;
+
