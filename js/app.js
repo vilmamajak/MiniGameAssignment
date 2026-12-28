@@ -13,4 +13,13 @@ let points = 0;
 let currentRound = 0;
 let currentNumber = 0;
 
+startButton.addEventListener("click",() => {
+  if (nameInput.value.trim() === "") {
+    message.innerText = "Ange ditt namn!";
+    return;
+  }
 
+
+
+
+})
