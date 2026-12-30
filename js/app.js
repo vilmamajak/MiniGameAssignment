@@ -37,8 +37,7 @@ startButton.addEventListener("click",() => {
   message.innerText = "Gissa om nästa siffra blir högre eller lägre!"
 });
 
-//Knapp högre
-//Kontrollerar att spelet är igång - höger knapp
+//Höger knapp
 higherButton.addEventListener("click",() => {
   if (state !== "playing") {
     return;
@@ -52,17 +51,45 @@ higherButton.addEventListener("click",() => {
   } else {
     message.innerText = "Fel! Nästa nummer är " + nextNumber;
   }
-  
+
   //Nu blir nästa nummer currentNumber
   currentNumber = nextNumber;
   randomNumber.innerText = "Siffra: " + currentNumber;
   score.innerText = "Poäng: " + points;
 
+  //Hur rundan ökar
+  if(currentRound === 10) {
+    state = "finished";
+    message.innerText += ". Spelet är slut!"
+  } else {
+    currentRound++;
+    round.innerText = "Runda: " + currentRound + "/10";
+  }
+});
 
-  
+//Lägre knapp - samma struktur som ovan
+lowerButton.addEventListener("click",() => {
+  if(state !== "playing") {
+    return;
+  }
+  const nextNumber = Math.floor(Math.random() * 100) +1;
+  if (nextNumber < currentNumber) {
+    points++;
+    message.innerText = "Rätt! Nästa nummer är " + nextNumber;
+  } else {
+    message.innerText = "Fel! Nästa nummer är " + nextNumber;
+  }
+  currentNumber = nextNumber;
+  randomNumber.innerText = "Siffra: " + currentNumber;
+  score.innerText = "Poäng: " + points;
 
-
-}
-
+  if(currentRound === 10) {
+    state = "finished";
+    message.innerText += ". Spelet är slut!";
+  } else {
+    currentRound++;
+    round.innerText = "Runda: " + currentRound + "/10";
+  }
+});
 
   submitScore(nameInput.value, score);
