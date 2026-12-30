@@ -92,4 +92,18 @@ lowerButton.addEventListener("click",() => {
   }
 });
 
+//Starta om knapp
+restartButton.addEventListener("click",() => {
+  state = "ready";
+
+  points = 0;
+  score.innerText = "Poäng: 0";
+
+  currentRound = 0;
+  round.innerText = "Runda: 0/10";
+
+  currentNumber = 0;
+  randomNumber.innerText = "Siffra: ?";
+  message.innerText = "Spelet nollställt.";
+});
   submitScore(nameInput.value, score);
