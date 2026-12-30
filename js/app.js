@@ -1,3 +1,4 @@
+//Hämta HTML element
 const nameInput=document.getElementById("nameInput");
 const startButton=document.getElementById("startButton");
 const restartButton=document.getElementById("restartButton");
@@ -8,24 +9,34 @@ const message=document.getElementById("message");
 const higherButton=document.getElementById("higherButton");
 const lowerButton=document.getElementById("lowerButton");
 
+//Variabler för spelstatus
 let state = "ready";
 let points = 0;
 let currentRound = 0;
 let currentNumber = 0;
 
+//Starta spelet när man klickar start och har fyllt i namn
 startButton.addEventListener("click",() => {
   if (nameInput.value.trim() === "") {
     message.innerText = "Ange ditt namn!";
     return;
   }
 
+  //När namn är ifyllt händer detta
   state = "playing";
+
   points = 0;
+  score.innnerText = "Poäng: " + points;
+
   currentRound = 1
+  round.innerText = "Runda: " + currentRound + "/10";
+
   currentNumber = Math.floor(Math.random() * 100) +1;
-  
+  randomNumber.innerText = "Siffra: " + currentNumber;
 
+  message.innerText = "Gissa om nästa siffra blir högre eller lägre!"
+});
 
+//Knapp högre
 
-
-})
+  submitScore(nameInput.value, score);
