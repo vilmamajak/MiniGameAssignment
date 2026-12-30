@@ -38,5 +38,26 @@ startButton.addEventListener("click",() => {
 });
 
 //Knapp högre
+//Kontrollerar att spelet är igång - höger knapp
+higherButton.addEventListener("click",() => {
+  if (state !== "playing") {
+    return;
+  }
+  //Slumpmässign nästa nummer
+  const nextNumber = Math.floor(Math.random() * 100) +1;
+  //Jämför nummer
+  if (nextNumber > currentNumber) {
+  points++
+  message.innerText = "Rätt! Nästa nummer är " + nextNumber;
+  } else {
+    message.innerText = "Fel! Nästa nummer är " + nextNumber;
+  }
+
+
+  
+
+
+}
+
 
   submitScore(nameInput.value, score);
