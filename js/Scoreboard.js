@@ -1,7 +1,7 @@
-const API_URL = "https://api.spotify.com/v1/";const API_URL = "https://script.google.com/macros/s/" +
+const API_URL = "https://script.google.com/macros/s/" +
   "AKfycbzxfEKoIwmdAuN5RjSJU4zKCvVlsEoNSyZslET19H0LDYM3atgEI54QhB-uJYlQ6C5fzw/exec";
 
-function submitScore(name, score) {
+async function submitScore(name, score) {
   const playerData = {
     name: name,
     score: score

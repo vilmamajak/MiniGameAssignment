@@ -8,12 +8,24 @@ const randomNumber=document.getElementById("randomNumber");
 const message=document.getElementById("message");
 const higherButton=document.getElementById("higherButton");
 const lowerButton=document.getElementById("lowerButton");
+const submitButton=document.getElementById("submitScore");
+const statusText=document.getElementById("status");
 
 //Variabler för spelstatus
 let state = "ready";
 let points = 0;
 let currentRound = 0;
 let currentNumber = 0;
+submitButton.hidden = true;
+
+submitButton.addEventListener("click", () => {
+  submitButton.disabled = true;
+  statusText.innerText= "Skickar in...";
+  let success = submitScore(nameInput.value, points);
+  if (success) {
+    statusText.innerText= "Dina poäng har skickats in!";
+  }
+});
 
 //Starta spelet när man klickar start och har fyllt i namn
 startButton.addEventListener("click",() => {
@@ -24,16 +36,12 @@ startButton.addEventListener("click",() => {
 
   //När namn är ifyllt händer detta
   state = "playing";
-
   points = 0;
   score.innnerText = "Poäng: " + points;
-
   currentRound = 1
   round.innerText = "Runda: " + currentRound + "/10";
-
   currentNumber = Math.floor(Math.random() * 100) +1;
   randomNumber.innerText = "Siffra: " + currentNumber;
-
   message.innerText = "Gissa om nästa siffra blir högre eller lägre!"
 });
 
@@ -60,7 +68,8 @@ higherButton.addEventListener("click",() => {
   //Hur rundan ökar
   if(currentRound === 10) {
     state = "finished";
-    message.innerText += ". Spelet är slut!"
+    message.innerText += ". Spelet är slut! Poäng: " + points;
+    submitButton.hidden = false;
   } else {
     currentRound++;
     round.innerText = "Runda: " + currentRound + "/10";
@@ -85,7 +94,8 @@ lowerButton.addEventListener("click",() => {
 
   if(currentRound === 10) {
     state = "finished";
-    message.innerText += ". Spelet är slut!";
+    message.innerText += ". Spelet är slut! Poäng: " + points;
+    submitButton.hidden = false;
   } else {
     currentRound++;
     round.innerText = "Runda: " + currentRound + "/10";
@@ -95,15 +105,15 @@ lowerButton.addEventListener("click",() => {
 //Starta om knapp
 restartButton.addEventListener("click",() => {
   state = "ready";
-
   points = 0;
   score.innerText = "Poäng: 0";
-
   currentRound = 0;
   round.innerText = "Runda: 0/10";
-
   currentNumber = 0;
   randomNumber.innerText = "Siffra: ?";
   message.innerText = "Spelet nollställt.";
+  submitButton.hidden = true;
+  submitButton.disabled = false;
+  statusText.innerText = "";
 });
-  submitScore(nameInput.value, score);
+
