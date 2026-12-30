@@ -52,6 +52,11 @@ higherButton.addEventListener("click",() => {
   } else {
     message.innerText = "Fel! Nästa nummer är " + nextNumber;
   }
+  
+  //Nu blir nästa nummer currentNumber
+  currentNumber = nextNumber;
+  randomNumber.innerText = "Siffra: " + currentNumber;
+  score.innerText = "Poäng: " + points;
 
 
   
